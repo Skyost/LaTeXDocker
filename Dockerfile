@@ -15,9 +15,16 @@ COPY \
   setup.sh \
   /__w/
 
-RUN apt-get -qq update && apt install -qq -y locales && rm -rf /var/lib/apt/lists/* \
-	&& localedef -i fr_FR -c -f UTF-8 -A /usr/share/locale/locale.alias fr_FR.UTF-8
-ENV LANG="fr_FR.utf8"
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends locales \
+    && sed -i 's/^# *\(fr_FR.UTF-8 UTF-8\)/\1/' /etc/locale.gen \
+    && locale-gen fr_FR.UTF-8 \
+    && update-locale LANG=fr_FR.UTF-8 \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV LANG=fr_FR.UTF-8
+ENV LANGUAGE=fr_FR:fr
+ENV LC_ALL=fr_FR.UTF-8
 ENV PATH="/usr/local/texlive/2022/bin/x86_64-linux:${PATH}"
 
 RUN ./setup.sh
