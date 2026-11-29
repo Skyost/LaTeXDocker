@@ -1,3 +1,6 @@
+#!/bin/bash
+set -eo pipefail
+
 apt-get -qq update
 
 echo "Installing pandoc..."
@@ -30,7 +33,7 @@ git --version
 
 echo "Installing pdftocairo..."
 poppler_version=26.11
-apt -qq -y install xz-utils cmake build-essential libfreetype6-dev pkg-config libfontconfig1-dev libnss3-dev libjpeg-dev libopenjp2-7-dev libcairo2-dev libtiff-dev
+apt -qq -y install xz-utils cmake build-essential libfreetype6-dev pkg-config libfontconfig1-dev libharfbuzz-dev libnss3-dev libjpeg-dev libopenjp2-7-dev libcairo2-dev libtiff-dev
 wget -q https://poppler.freedesktop.org/poppler-$poppler_version.0.tar.xz
 mkdir install-poppler
 tar -xf poppler-$poppler_version.0.tar.xz --strip 1 -C install-poppler
